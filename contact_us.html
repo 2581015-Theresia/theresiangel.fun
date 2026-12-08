@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us | PT Pertamina (Persero)</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-white font-sans text-slate-800 antialiased">
+<a href="#konten" class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[60] focus:rounded focus:bg-white focus:px-4 focus:py-2">Lewati ke konten</a>
+
+<!-- HEADER -->
+<header class="sticky top-0 z-50 bg-sky-700 text-white shadow-lg">
+  <div class="mx-auto max-w-7xl px-6 md:px-12">
+    <div class="hidden items-center justify-end gap-7 pt-4 text-sm md:flex">
+      <a href="https://fti.unai.edu/" target="_blank" rel="noopener noreferrer" class="hover:underline focus-visible:outline-2 focus-visible:outline-white">FTI UNAI ↗</a>
+      <a href="https://unai.edu/" target="_blank" rel="noopener noreferrer" class="hover:underline focus-visible:outline-2 focus-visible:outline-white">UNAI Website ↗</a>
+      <span>ID 🇮🇩</span>
+      <a href="contact_us.html" class="rounded-full border border-white/80 px-5 py-2 transition hover:bg-white hover:text-sky-700 focus-visible:ring-2 focus-visible:ring-white">Registrasi</a>
+    </div>
+    <div class="flex items-center justify-between py-4">
+      <a href="index.html" class="flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-white">
+        <img src="images/logo.png" alt="Logo Pertamina" class="h-10 w-auto">
+      </a>
+      <button id="burger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="nav" class="rounded p-2 text-3xl leading-none focus-visible:ring-2 focus-visible:ring-white md:hidden">☰</button>
+      <nav id="nav" aria-label="Menu utama" class="absolute inset-x-0 top-full hidden bg-sky-700 px-6 py-4 shadow-lg md:static md:block md:bg-transparent md:p-0 md:shadow-none">
+        <ul class="flex flex-col gap-4 font-semibold md:flex-row md:items-center md:gap-6 lg:gap-9">
+          <li><a href="index.html" class="transition hover:text-lime-400 focus-visible:outline-2 focus-visible:outline-white">Beranda</a></li>
+          <li><a href="biodata.html" class="transition hover:text-lime-400 focus-visible:outline-2 focus-visible:outline-white">Biodata</a></li>
+          <li><a href="contact_us.html" aria-current="page" class="text-lime-400 transition hover:text-lime-300 focus-visible:outline-2 focus-visible:outline-white">Contact Us</a></li>
+          <li><a href="posts.html" class="transition hover:text-lime-400 focus-visible:outline-2 focus-visible:outline-white">Posts</a></li>
+          <li><a href="freepage.html" class="transition hover:text-lime-400 focus-visible:outline-2 focus-visible:outline-white">Free Page</a></li>
+          <li class="md:hidden"><a href="https://fti.unai.edu/" target="_blank" rel="noopener noreferrer" class="transition hover:text-lime-400">FTI UNAI ↗</a></li>
+          <li class="md:hidden"><a href="https://unai.edu/" target="_blank" rel="noopener noreferrer" class="transition hover:text-lime-400">UNAI Website ↗</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="konten">
+  <section class="bg-linear-to-b from-sky-100 to-white py-14 md:py-20">
+    <div class="mx-auto max-w-3xl px-6 md:px-12">
+      <p class="text-sm font-semibold tracking-widest text-sky-700">CONTACT US</p>
+      <h1 class="mt-2 text-3xl font-bold leading-tight md:text-5xl">Student Registration Form</h1>
+      <p class="mt-4 text-slate-500">Ini adalah <strong>form demonstrasi</strong>. Gunakan data fiktif saat mencoba. Tidak ada data yang dikirim atau disimpan.</p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-6 pb-20 md:px-12 md:pb-28">
+    <div id="formStatus" role="status" tabindex="-1" class="mb-6 hidden rounded-xl border p-4 text-sm font-semibold"></div>
+
+    <form id="regForm" novalidate class="space-y-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+
+      <div>
+        <label for="fullName" class="block text-sm font-semibold">Full Name</label>
+        <input id="fullName" name="fullName" type="text" autocomplete="off" aria-describedby="err-fullName" placeholder="Nama fiktif, mis. Budi Contoh"
+          class="field mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 transition placeholder:text-slate-400 hover:border-sky-400 focus:border-sky-600 focus:outline-none focus:ring-4 focus:ring-sky-200">
+        <p id="err-fullName" class="mt-1.5 hidden text-sm text-red-600"></p>
+      </div>
+
+      <div>
+        <label for="nim" class="block text-sm font-semibold">Student ID (NIM)</label>
+        <input id="nim" name="nim" type="text" inputmode="numeric" autocomplete="off" aria-describedby="err-nim" placeholder="Angka saja, mis. 1234567"
+          class="field mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 transition placeholder:text-slate-400 hover:border-sky-400 focus:border-sky-600 focus:outline-none focus:ring-4 focus:ring-sky-200">
+        <p id="err-nim" class="mt-1.5 hidden text-sm text-red-600"></p>
+      </div>
+
+      <div>
+        <label for="email" class="block text-sm font-semibold">Email Address</label>
+        <input id="email" name="email" type="email" autocomplete="off" aria-describedby="err-email" placeholder="contoh@email.com"
+          class="field mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 transition placeholder:text-slate-400 hover:border-sky-400 focus:border-sky-600 focus:outline-none focus:ring-4 focus:ring-sky-200">
+        <azp id="err-email" class="mt-1.5 hidden text-sm text-red-600"></p>
+      </div>
+
+      <div>
+        <label for="faculty" class="block text-sm font-semibold">Faculty / Major</label>
+        <select id="faculty" name="faculty" aria-describedby="err-faculty"
+          class="field mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 transition hover:border-sky-400 focus:border-sky-600 focus:outline-none focus:ring-4 focus:ring-sky-200">
+          <option value="">-- Pilih fakultas --</option>
+          <option>Fakultas Teknologi Informasi</option>
+          <option>Fakultas Matematika dan Ilmu Pengetahuan Alam</option>
+          <option>Fakultas Ekonomi</option>
+          <option>Fakultas Pendidikan</option>
+          <option>Fakultas Ilmu Keperawatan</option>
+          <option>Fakultas Filsafat</option>
+        </select>
+        <p id="err-faculty" class="mt-1.5 hidden text-sm text-red-600"></p>
+      </div>
+
+      <div>
+        <label for="dob" class="block text-sm font-semibold">Date of Birth</label>
+        <input id="dob" name="dob" type="date" aria-describedby="err-dob"
+          class="field mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 transition hover:border-sky-400 focus:border-sky-600 focus:outline-none focus:ring-4 focus:ring-sky-200">
+        <p id="err-dob" class="mt-1.5 hidden text-sm text-red-600"></p>
+      </div>
+
+      <fieldset aria-describedby="err-gender">
+        <legend class="text-sm font-semibold">Gender</legend>
+        <div class="mt-2 flex gap-6">
+          <label class="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1 transition hover:bg-sky-50">
+            <input type="radio" name="gender" value="Male" class="size-4 accent-sky-700 focus-visible:ring-4 focus-visible:ring-sky-200"> Male
+          </label>
+          <label class="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1 transition hover:bg-sky-50">
+            <input type="radio" name="gender" value="Female" class="size-4 accent-sky-700 focus-visible:ring-4 focus-visible:ring-sky-200"> Female
+          </label>
+        </div>
+        <p id="err-gender" class="mt-1.5 hidden text-sm text-red-600"></p>
+      </fieldset>
+
+      <div>
+        <label for="address" class="block text-sm font-semibold">Address</label>
+        <textarea id="address" name="address" rows="3" aria-describedby="err-address" placeholder="Alamat fiktif"
+          class="field mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 transition placeholder:text-slate-400 hover:border-sky-400 focus:border-sky-600 focus:outline-none focus:ring-4 focus:ring-sky-200"></textarea>
+        <p id="err-address" class="mt-1.5 hidden text-sm text-red-600"></p>
+      </div>
+
+      <div>
+        <label for="phone" class="block text-sm font-semibold">Phone Number</label>
+        <input id="phone" name="phone" type="text" inputmode="numeric" autocomplete="off" aria-describedby="err-phone" placeholder="Angka saja, minimal 10 digit"
+          class="field mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 transition placeholder:text-slate-400 hover:border-sky-400 focus:border-sky-600 focus:outline-none focus:ring-4 focus:ring-sky-200">
+        <p id="err-phone" class="mt-1.5 hidden text-sm text-red-600"></p>
+      </div>
+
+      <div class="flex flex-wrap gap-3 pt-2">
+        <button type="submit" class="rounded-full bg-sky-700 px-8 py-3 font-semibold text-white transition duration-200 hover:bg-sky-800 active:scale-95 focus-visible:ring-2 focus-visible:ring-sky-700 focus-visible:ring-offset-2">Submit</button>
+        <button type="reset" id="resetBtn" class="rounded-full border border-slate-300 px-8 py-3 font-semibold transition duration-200 hover:border-sky-700 hover:text-sky-700 active:scale-95 focus-visible:ring-2 focus-visible:ring-sky-700 focus-visible:ring-offset-2">Reset</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer id="kontak" class="border-t border-slate-200 bg-slate-50 px-6 pb-8 pt-16 text-center md:px-12 xl:pt-24">
+  <div class="mx-auto max-w-7xl">
+    <h2 class="sr-only">Informasi Pertamina</h2>
+    <a href="index.html" class="mb-5 inline-flex items-center gap-2.5 focus-visible:ring-2 focus-visible:ring-sky-700"><img src="images/logo.png" alt="Logo Pertamina" class="h-10 w-auto"></a>
+    <address class="not-italic"><p><strong>Address:</strong> Grha Pertamina, Jl. Medan Merdeka Timur No.11-13, Jakarta 10110 Indonesia</p><p><strong>Email:</strong> <a href="mailto:infopublik@pertamina.com" class="text-sky-700 underline focus-visible:ring-2 focus-visible:ring-sky-700">infopublik@pertamina.com</a></p></address>
+    <div class="my-12 grid gap-8 text-left sm:grid-cols-2 lg:grid-cols-5">
+      <div><h3 class="mb-3.5 font-bold">Announcement</h3><ul class="space-y-2.5 text-[0.95rem]"><li><a href="#" class="hover:text-sky-700 hover:underline">Pertamina Info</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">Pengadaan Umum</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">Pengumuman</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">E-Procurement</a></li><li><a href="index.html#investor" class="hover:text-sky-700 hover:underline">Hubungan Investor</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">RUPS</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">Karir</a></li></ul></div>
+      <div><h3 class="mb-3.5 font-bold">Network</h3><ul class="space-y-2.5 text-[0.95rem]"><li><a href="#" class="hover:text-sky-700 hover:underline">Subholding Upstream</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">Subholding Downstream</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">Subholding Power &amp; New Renewable Energy</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">Subholding Gas</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">Subholding Integrated Marine Logistics</a></li></ul></div>
+      <div><h3 class="mb-3.5 font-bold">AP &amp; Services</h3><ul class="space-y-2.5 text-[0.95rem]"><li><a href="#" class="hover:text-sky-700 hover:underline">PT Pertamina Bina Medika IHC</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">PT Pertamina Training &amp; Consulting</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">PT Patra Jasa</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">PT Pelita Air Service</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">PT Asuransi Tugu Pratama Indonesia Tbk</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">PT Pertamina Pedeve Indonesia</a></li></ul></div>
+      <div><h3 class="mb-3.5 font-bold">Tautan Kampus</h3><ul class="space-y-2.5 text-[0.95rem]"><li><a href="https://fti.unai.edu/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-700 hover:underline">FTI UNAI ↗</a></li><li><a href="https://unai.edu/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-700 hover:underline">UNAI Website ↗</a></li><li><a href="biodata.html" class="hover:text-sky-700 hover:underline">Biodata</a></li><li><a href="contact_us.html" class="hover:text-sky-700 hover:underline">Contact Us</a></li></ul></div>
+      <div class="flex flex-col items-start gap-3"><h3 class="font-bold">Kontak Kami</h3><a href="tel:135" class="rounded-xl bg-red-600 px-4 py-1 text-2xl font-black text-white focus-visible:ring-2 focus-visible:ring-sky-700">135</a><a href="#" class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold hover:border-sky-700 focus-visible:ring-2 focus-visible:ring-sky-700">📢 Whistle Blowing System</a></div>
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6 text-sm">
+      <p>© Copyright PT Pertamina (Persero) 2025. All Right Reserved. / <a href="#" class="underline">Kebijakan Privasi</a> / <a href="#" class="underline">Waspada Penipuan</a></p>
+      <div class="flex gap-3.5">
+        <a href="#" aria-label="Facebook" class="grid size-9 place-items-center rounded-full bg-slate-800 text-xs font-bold text-white transition hover:bg-sky-700 focus-visible:ring-2 focus-visible:ring-sky-700">f</a>
+        <a href="#" aria-label="X" class="grid size-9 place-items-center rounded-full bg-slate-800 text-xs font-bold text-white transition hover:bg-sky-700 focus-visible:ring-2 focus-visible:ring-sky-700">X</a>
+        <a href="#" aria-label="Instagram" class="grid size-9 place-items-center rounded-full bg-slate-800 text-xs font-bold text-white transition hover:bg-sky-700 focus-visible:ring-2 focus-visible:ring-sky-700">ig</a>
+        <a href="#" aria-label="LinkedIn" class="grid size-9 place-items-center rounded-full bg-slate-800 text-xs font-bold text-white transition hover:bg-sky-700 focus-visible:ring-2 focus-visible:ring-sky-700">in</a>
+        <a href="#" aria-label="TikTok" class="grid size-9 place-items-center rounded-full bg-slate-800 text-xs font-bold text-white transition hover:bg-sky-700 focus-visible:ring-2 focus-visible:ring-sky-700">tt</a>
+        <a href="#" aria-label="YouTube" class="grid size-9 place-items-center rounded-full bg-slate-800 text-xs font-bold text-white transition hover:bg-sky-700 focus-visible:ring-2 focus-visible:ring-sky-700">▶</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  /* Menu hamburger */
+  const nav = document.getElementById('nav'), burger = document.getElementById('burger');
+  burger.addEventListener('click', () => {
+    const open = nav.classList.toggle('hidden') === false;
+    burger.setAttribute('aria-expanded', open);
+  });
+
+  /* Validasi form */
+  const form = document.getElementById('regForm');
+  const statusBox = document.getElementById('formStatus');
+  const $ = (id) => document.getElementById(id);
+  $('dob').max = new Date().toISOString().split('T')[0];
+
+  const rules = {
+    fullName: (v) => v.trim() ? '' : 'Nama lengkap wajib diisi.',
+    nim: (v) => !v.trim() ? 'NIM wajib diisi.' : !/^\d{6,12}$/.test(v.trim()) ? 'NIM harus berupa angka saja (6 sampai 12 digit).' : '',
+    email: (v) => !v.trim() ? 'Email wajib diisi.' : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? 'Format email tidak valid. Contoh: nama@email.com.' : '',
+    faculty: (v) => v ? '' : 'Silakan pilih fakultas.',
+    dob: (v) => !v ? 'Tanggal lahir wajib diisi.' : new Date(v) > new Date() ? 'Tanggal lahir tidak boleh di masa depan.' : '',
+    address: (v) => v.trim() ? '' : 'Alamat wajib diisi.',
+    phone: (v) => !v.trim() ? 'Nomor telepon wajib diisi.' : !/^\d+$/.test(v.trim()) ? 'Nomor telepon hanya boleh berisi angka.' : v.trim().length < 10 ? 'Nomor telepon minimal 10 digit.' : v.trim().length > 15 ? 'Nomor telepon maksimal 15 digit.' : ''
+  };
+
+  function setError(name, msg) {
+    const err = $('err-' + name);
+    err.textContent = msg;
+    err.classList.toggle('hidden', !msg);
+    const input = $(name);
+    if (input) {
+      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      input.classList.toggle('border-red-500', !!msg);
+      input.classList.toggle('border-slate-300', !msg);
+    }
+  }
+
+  function validate() {
+    const errors = [];
+    Object.keys(rules).forEach((name) => {
+      const msg = rules[name]($(name).value);
+      setError(name, msg);
+      if (msg) errors.push(name);
+    });
+    const genderOk = !!form.querySelector('input[name="gender"]:checked');
+    setError('gender', genderOk ? '' : 'Silakan pilih jenis kelamin.');
+    if (!genderOk) errors.push('gender');
+    return errors;
+  }
+
+  function showStatus(type, text) {
+    statusBox.textContent = text;
+    statusBox.className = 'mb-6 rounded-xl border p-4 text-sm font-semibold ' +
+      (type === 'ok' ? 'border-green-200 bg-green-50 text-green-800' : 'border-red-200 bg-red-50 text-red-700');
+    statusBox.focus();
+  }
+
+  function clearAll() {
+    Object.keys(rules).concat('gender').forEach((n) => setError(n, ''));
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const errors = validate();
+    if (errors.length) {
+      showStatus('err', 'Periksa kembali isianmu: ada ' + errors.length + ' isian yang belum benar atau belum diisi.');
+      const first = errors[0] === 'gender' ? form.querySelector('input[name="gender"]') : $(errors[0]);
+      if (first) first.focus();
+      return;
+    }
+    form.reset();
+    clearAll();
+    showStatus('ok', 'Validasi berhasil. Ini adalah form demonstrasi, tidak ada data yang dikirim atau disimpan.');
+  });
+
+  $('resetBtn').addEventListener('click', () => {
+    clearAll();
+    statusBox.className = 'mb-6 hidden';
+  });
+
+  /* Hapus pesan error saat isian mulai diperbaiki */
+  Object.keys(rules).forEach((name) => {
+    $(name).addEventListener('input', () => setError(name, ''));
+  });
+  form.querySelectorAll('input[name="gender"]').forEach((r) =>
+    r.addEventListener('change', () => setError('gender', '')));
+})();
+</script>
+</body>
+</html>

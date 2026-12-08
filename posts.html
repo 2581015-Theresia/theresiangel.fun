@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Posts | PT Pertamina (Persero)</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-white font-sans text-slate-800 antialiased">
+<a href="#konten" class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[60] focus:rounded focus:bg-white focus:px-4 focus:py-2">Lewati ke konten</a>
+
+<!-- HEADER -->
+<header class="sticky top-0 z-50 bg-sky-700 text-white shadow-lg">
+  <div class="mx-auto max-w-7xl px-6 md:px-12">
+    <div class="hidden items-center justify-end gap-7 pt-4 text-sm md:flex">
+      <a href="https://fti.unai.edu/" target="_blank" rel="noopener noreferrer" class="hover:underline focus-visible:outline-2 focus-visible:outline-white">FTI UNAI ↗</a>
+      <a href="https://unai.edu/" target="_blank" rel="noopener noreferrer" class="hover:underline focus-visible:outline-2 focus-visible:outline-white">UNAI Website ↗</a>
+      <span>ID 🇮🇩</span>
+      <a href="contact_us.html" class="rounded-full border border-white/80 px-5 py-2 transition hover:bg-white hover:text-sky-700 focus-visible:ring-2 focus-visible:ring-white">Registrasi</a>
+    </div>
+    <div class="flex items-center justify-between py-4">
+      <a href="index.html" class="flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-white">
+        <img src="images/logo.png" alt="Logo Pertamina" class="h-10 w-auto">
+      </a>
+      <button id="burger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="nav" class="rounded p-2 text-3xl leading-none focus-visible:ring-2 focus-visible:ring-white md:hidden">☰</button>
+      <nav id="nav" aria-label="Menu utama" class="absolute inset-x-0 top-full hidden bg-sky-700 px-6 py-4 shadow-lg md:static md:block md:bg-transparent md:p-0 md:shadow-none">
+        <ul class="flex flex-col gap-4 font-semibold md:flex-row md:items-center md:gap-6 lg:gap-9">
+          <li><a href="index.html" class="transition hover:text-lime-400 focus-visible:outline-2 focus-visible:outline-white">Beranda</a></li>
+          <li><a href="biodata.html" class="transition hover:text-lime-400 focus-visible:outline-2 focus-visible:outline-white">Biodata</a></li>
+          <li><a href="contact_us.html" class="transition hover:text-lime-400 focus-visible:outline-2 focus-visible:outline-white">Contact Us</a></li>
+          <li><a href="posts.html" aria-current="page" class="text-lime-400 transition hover:text-lime-300 focus-visible:outline-2 focus-visible:outline-white">Posts</a></li>
+          <li><a href="freepage.html" class="transition hover:text-lime-400 focus-visible:outline-2 focus-visible:outline-white">Free Page</a></li>
+          <li class="md:hidden"><a href="https://fti.unai.edu/" target="_blank" rel="noopener noreferrer" class="transition hover:text-lime-400">FTI UNAI ↗</a></li>
+          <li class="md:hidden"><a href="https://unai.edu/" target="_blank" rel="noopener noreferrer" class="transition hover:text-lime-400">UNAI Website ↗</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="konten">
+  <section class="bg-linear-to-b from-sky-100 to-white py-14 md:py-20">
+    <div class="mx-auto max-w-4xl px-6 md:px-12">
+      <p class="text-sm font-semibold tracking-widest text-sky-700">DATA DARI API</p>
+      <h1 class="mt-2 text-3xl font-bold leading-tight md:text-5xl">Posts</h1>
+      <p class="mt-4 max-w-2xl text-slate-500">Halaman ini mengambil satu post dari JSONPlaceholder memakai Fetch API. Nomor post diambil dari dua digit terakhir NIM (2581015 → post 15).</p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-6 pb-20 md:px-12 md:pb-28">
+    <!-- Loading -->
+    <div id="loading" role="status" class="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-6 text-slate-600">
+      <span class="size-5 animate-spin rounded-full border-2 border-sky-700 border-t-transparent" aria-hidden="true"></span>
+      Memuat data post…
+    </div>
+
+    <!-- Error -->
+    <div id="error" role="alert" class="hidden rounded-xl border border-red-200 bg-red-50 p-6 text-red-700">
+      <p class="font-bold">Data tidak dapat dimuat.</p>
+      <p id="errorMsg" class="mt-1 text-sm"></p>
+      <button id="retry" type="button" class="mt-4 rounded-full bg-red-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-red-700 focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2">Coba lagi</button>
+    </div>
+
+    <!-- Hasil -->
+    <article id="post" class="hidden overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:shadow-lg">
+      <div class="flex flex-wrap items-center gap-3 bg-sky-700 px-6 py-4 text-white">
+        <span class="rounded-full bg-white/20 px-3 py-1 text-xs font-semibold tracking-widest">POST ID</span>
+        <span id="postId" class="text-2xl font-black"></span>
+        <span class="ml-auto text-xs text-sky-100">User ID: <span id="userId"></span></span>
+      </div>
+      <div class="p-6 md:p-8">
+        <p class="text-xs font-semibold tracking-widest text-slate-500">TITLE</p>
+        <h2 id="postTitle" class="mt-1 text-xl font-bold capitalize leading-snug md:text-2xl"></h2>
+        <p class="mt-6 text-xs font-semibold tracking-widest text-slate-500">BODY</p>
+        <p id="postBody" class="mt-1 whitespace-pre-line leading-relaxed text-slate-600"></p>
+      </div>
+    </article>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer id="kontak" class="border-t border-slate-200 bg-slate-50 px-6 pb-8 pt-16 text-center md:px-12 xl:pt-24">
+  <div class="mx-auto max-w-7xl">
+    <h2 class="sr-only">Informasi Pertamina</h2>
+    <a href="index.html" class="mb-5 inline-flex items-center gap-2.5 focus-visible:ring-2 focus-visible:ring-sky-700"><img src="images/logo.png" alt="Logo Pertamina" class="h-10 w-auto"></a>
+    <address class="not-italic"><p><strong>Address:</strong> Grha Pertamina, Jl. Medan Merdeka Timur No.11-13, Jakarta 10110 Indonesia</p><p><strong>Email:</strong> <a href="mailto:infopublik@pertamina.com" class="text-sky-700 underline focus-visible:ring-2 focus-visible:ring-sky-700">infopublik@pertamina.com</a></p></address>
+    <div class="my-12 grid gap-8 text-left sm:grid-cols-2 lg:grid-cols-5">
+      <div><h3 class="mb-3.5 font-bold">Announcement</h3><ul class="space-y-2.5 text-[0.95rem]"><li><a href="#" class="hover:text-sky-700 hover:underline">Pertamina Info</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">Pengadaan Umum</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">Pengumuman</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">E-Procurement</a></li><li><a href="index.html#investor" class="hover:text-sky-700 hover:underline">Hubungan Investor</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">RUPS</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">Karir</a></li></ul></div>
+      <div><h3 class="mb-3.5 font-bold">Network</h3><ul class="space-y-2.5 text-[0.95rem]"><li><a href="#" class="hover:text-sky-700 hover:underline">Subholding Upstream</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">Subholding Downstream</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">Subholding Power &amp; New Renewable Energy</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">Subholding Gas</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">Subholding Integrated Marine Logistics</a></li></ul></div>
+      <div><h3 class="mb-3.5 font-bold">AP &amp; Services</h3><ul class="space-y-2.5 text-[0.95rem]"><li><a href="#" class="hover:text-sky-700 hover:underline">PT Pertamina Bina Medika IHC</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">PT Pertamina Training &amp; Consulting</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">PT Patra Jasa</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">PT Pelita Air Service</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">PT Asuransi Tugu Pratama Indonesia Tbk</a></li><li><a href="#" class="hover:text-sky-700 hover:underline">PT Pertamina Pedeve Indonesia</a></li></ul></div>
+      <div><h3 class="mb-3.5 font-bold">Tautan Kampus</h3><ul class="space-y-2.5 text-[0.95rem]"><li><a href="https://fti.unai.edu/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-700 hover:underline">FTI UNAI ↗</a></li><li><a href="https://unai.edu/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-700 hover:underline">UNAI Website ↗</a></li><li><a href="biodata.html" class="hover:text-sky-700 hover:underline">Biodata</a></li><li><a href="contact_us.html" class="hover:text-sky-700 hover:underline">Contact Us</a></li></ul></div>
+      <div class="flex flex-col items-start gap-3"><h3 class="font-bold">Kontak Kami</h3><a href="tel:135" class="rounded-xl bg-red-600 px-4 py-1 text-2xl font-black text-white focus-visible:ring-2 focus-visible:ring-sky-700">135</a><a href="#" class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold hover:border-sky-700 focus-visible:ring-2 focus-visible:ring-sky-700">📢 Whistle Blowing System</a></div>
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6 text-sm">
+      <p>© Copyright PT Pertamina (Persero) 2025. All Right Reserved. / <a href="#" class="underline">Kebijakan Privasi</a> / <a href="#" class="underline">Waspada Penipuan</a></p>
+      <div class="flex gap-3.5">
+        <a href="#" aria-label="Facebook" class="grid size-9 place-items-center rounded-full bg-slate-800 text-xs font-bold text-white transition hover:bg-sky-700 focus-visible:ring-2 focus-visible:ring-sky-700">f</a>
+        <a href="#" aria-label="X" class="grid size-9 place-items-center rounded-full bg-slate-800 text-xs font-bold text-white transition hover:bg-sky-700 focus-visible:ring-2 focus-visible:ring-sky-700">X</a>
+        <a href="#" aria-label="Instagram" class="grid size-9 place-items-center rounded-full bg-slate-800 text-xs font-bold text-white transition hover:bg-sky-700 focus-visible:ring-2 focus-visible:ring-sky-700">ig</a>
+        <a href="#" aria-label="LinkedIn" class="grid size-9 place-items-center rounded-full bg-slate-800 text-xs font-bold text-white transition hover:bg-sky-700 focus-visible:ring-2 focus-visible:ring-sky-700">in</a>
+        <a href="#" aria-label="TikTok" class="grid size-9 place-items-center rounded-full bg-slate-800 text-xs font-bold text-white transition hover:bg-sky-700 focus-visible:ring-2 focus-visible:ring-sky-700">tt</a>
+        <a href="#" aria-label="YouTube" class="grid size-9 place-items-center rounded-full bg-slate-800 text-xs font-bold text-white transition hover:bg-sky-700 focus-visible:ring-2 focus-visible:ring-sky-700">▶</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  /* Menu hamburger */
+  const nav = document.getElementById('nav'), burger = document.getElementById('burger');
+  burger.addEventListener('click', () => {
+    const open = nav.classList.toggle('hidden') === false;
+    burger.setAttribute('aria-expanded', open);
+  });
+
+  /* Fetch API: NIM 2581015 -> dua digit terakhir 15 -> post 15 */
+  const POST_ID = 15;
+  const URL_API = 'https://jsonplaceholder.typicode.com/posts/' + POST_ID;
+  const $ = (id) => document.getElementById(id);
+
+  async function loadPost() {
+    $('loading').classList.remove('hidden');
+    $('error').classList.add('hidden');
+    $('post').classList.add('hidden');
+    try {
+      const res = await fetch(URL_API);
+      if (!res.ok) throw new Error('Server menjawab dengan status ' + res.status + '.');
+      const data = await res.json();
+      if (!data || !data.id) throw new Error('Tidak ada post yang dikembalikan.');
+      $('postId').textContent = data.id;
+      $('userId').textContent = data.userId;
+      $('postTitle').textContent = data.title;
+      $('postBody').textContent = data.body;
+      $('post').classList.remove('hidden');
+    } catch (err) {
+      $('errorMsg').textContent = err.message || 'Periksa koneksi internetmu lalu coba lagi.';
+      $('error').classList.remove('hidden');
+    } finally {
+      $('loading').classList.add('hidden');
+    }
+  }
+  $('retry').addEventListener('click', loadPost);
+  loadPost();
+})();
+</script>
+</body>
+</html>
